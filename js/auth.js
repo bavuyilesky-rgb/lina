@@ -1,16 +1,27 @@
 import { auth, OWNER_EMAIL } from './firebase.js';
 import { state, showToast } from './state.js';
 
-export function initAuthListener({ onSignedOutOwner }) {
+let ownerRedirectCallback = null;
+
+export function initAuthListener({ onSignedOutOwner, onOwnerSignIn, onUserChanged }) {
+  ownerRedirectCallback = onOwnerSignIn;
+
   auth.onAuthStateChanged((user) => {
     state.currentUser = user;
     const ownerBtn = document.getElementById('ownerNavBtn');
     const authBtn = document.getElementById('authHeaderBtn');
 
+    // Clear previous user's tracking view whenever account changes
+    state.trackedOrder = null;
+    state.trackSearchCode = '';
+    state.trackNotFound = false;
+    state.myOrders = [];
+
     if (user) {
       const isOwner = user.email.toLowerCase() === OWNER_EMAIL.toLowerCase();
       ownerBtn.classList.toggle('hidden', !isOwner);
       authBtn.textContent = "Sign Out";
+      if (onUserChanged) onUserChanged(user, isOwner);
     } else {
       ownerBtn.classList.add('hidden');
       authBtn.textContent = "Sign In";
@@ -60,7 +71,7 @@ export function switchAuthMode(mode) {
   const backBtn = document.getElementById('backToSignInBtn');
 
   if (mode === 'signin') {
-    title.textContent = 'Sign In to Checkout';
+    title.textContent = 'Sign In';
     tabs.classList.remove('hidden');
     tabSignIn.className = 'py-2 rounded-lg text-xs font-semibold bg-white text-karoo-ink shadow-2xs transition';
     tabSignUp.className = 'py-2 rounded-lg text-xs font-semibold text-karoo-muted hover:text-karoo-ink transition';
@@ -129,18 +140,27 @@ export async function handleAuthSubmit(e) {
       return;
     }
 
+    let userEmail = email;
     if (state.authMode === 'signup') {
       const cred = await auth.createUserWithEmailAndPassword(email, password);
       if (fullName) await cred.user.updateProfile({ displayName: fullName });
+      userEmail = cred.user.email;
       showToast('Account created. Welcome!');
     } else {
-      await auth.signInWithEmailAndPassword(email, password);
+      const cred = await auth.signInWithEmailAndPassword(email, password);
+      userEmail = cred.user.email;
       showToast('Signed in successfully.');
     }
 
+    const isOwner = userEmail.toLowerCase() === OWNER_EMAIL.toLowerCase();
     const shouldProceed = state.pendingCheckoutAfterAuth;
     closeAuthModal();
     document.getElementById('authForm').reset();
+
+    if (isOwner && ownerRedirectCallback) {
+      ownerRedirectCallback();
+      return;
+    }
 
     if (shouldProceed) {
       const checkoutModal = document.getElementById('checkoutModal');

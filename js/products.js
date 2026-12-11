@@ -1,6 +1,6 @@
 export const PRODUCTS = [
   {
-    id: 1,
+    id: "1",
     title: "Obsidian Wave Crochet Bucket Hat",
     price: 140,
     badge: "MADE TO ORDER",
@@ -17,7 +17,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 2,
+    id: "2",
     title: "Slouchy",
     price: 170,
     badge: "READY TO DISPATCH",
@@ -34,7 +34,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1510598969022-c4c6c5d05769?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 3,
+    id: "3",
     title: "Astral Star Striped Beanie",
     price: 190,
     badge: "MADE TO ORDER",
@@ -51,7 +51,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 4,
+    id: "4",
     title: "Aura Outfite",
     price: 800,
     badge: "READY TO DISPATCH",
@@ -68,7 +68,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 5,
+    id: "5",
     title: "Granny Square Pattern Bag",
     price: 450,
     badge: "LIMITED KAROO DYE",
@@ -85,7 +85,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 6,
+    id: "6",
     title: "Free Hand Pattern Scrunchie",
     price: 100,
     badge: "READY TO DISPATCH",
@@ -102,7 +102,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 7,
+    id: "7",
     title: "The Aura Wavy Hat",
     price: 250,
     badge: "EDITION 2025",
@@ -119,7 +119,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85"
   },
   {
-    id: 8,
+    id: "8",
     title: "The Aura Hexagon Top",
     price: 300,
     badge: "MADE TO ORDER",
@@ -136,7 +136,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 9,
+    id: "9",
     title: "Nico Three Colour Scarf",
     price: 150,
     badge: "READY TO DISPATCH",
@@ -153,7 +153,7 @@ export const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=800&q=80"
   },
   {
-    id: 10,
+    id: "10",
     title: "Huckle Berry Scarf",
     price: 150,
     badge: "READY TO DISPATCH",

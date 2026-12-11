@@ -56,14 +56,15 @@
         <button id="backBtn" onclick="navigateBack()" class="hidden p-2 -ml-2 rounded-full hover:bg-karoo-panel text-karoo-ink transition" title="Back">
           <i data-lucide="arrow-left" class="w-5 h-5"></i>
         </button>
-        <button onclick="toggleMobileDrawer()" class="p-2 -ml-2 rounded-full hover:bg-karoo-panel text-karoo-ink md:hidden transition" title="Menu">
+        <button id="mobMenuBtn" onclick="toggleMobileDrawer()" class="p-2 -ml-2 rounded-full hover:bg-karoo-panel text-karoo-ink md:hidden transition" title="Menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
 
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-karoo-muted">
+        <nav id="deskNavLinks" class="hidden md:flex items-center gap-6 text-sm font-medium text-karoo-muted">
           <button onclick="switchTab('home')" id="desk-nav-home" class="text-karoo-muted hover:text-karoo-ink transition">Home</button>
           <button onclick="switchTab('collection')" id="desk-nav-collection" class="text-karoo-primary font-semibold transition border-b-2 border-karoo-primary pb-0.5">Collection</button>
-          <button onclick="openProductDetail(7)" id="desk-nav-atelier" class="text-karoo-muted hover:text-karoo-ink transition">Karoo Atelier</button>
+          <button onclick="switchTab('custom')" id="desk-nav-custom" class="text-karoo-muted hover:text-karoo-ink transition">Custom Order</button>
+          <button onclick="switchTab('track')" id="desk-nav-track" class="text-karoo-muted hover:text-karoo-ink transition">Track Order</button>
           <button onclick="switchTab('saved')" id="desk-nav-saved" class="text-karoo-muted hover:text-karoo-ink transition">Saved</button>
         </nav>
       </div>
@@ -81,16 +82,16 @@
           Sign In
         </button>
 
-        <button onclick="focusSearch()" class="p-2 rounded-full hover:bg-karoo-panel text-karoo-ink transition" title="Search fibers">
+        <button id="headerSearchBtn" onclick="focusSearch()" class="p-2 rounded-full hover:bg-karoo-panel text-karoo-ink transition" title="Search fibers">
           <i data-lucide="search" class="w-5 h-5"></i>
         </button>
 
-        <button onclick="switchTab('saved')" class="hidden sm:flex p-2 rounded-full hover:bg-karoo-panel text-karoo-ink relative transition" title="Saved Garments">
+        <button id="headerSavedBtn" onclick="switchTab('saved')" class="hidden sm:flex p-2 rounded-full hover:bg-karoo-panel text-karoo-ink relative transition" title="Saved Garments">
           <i data-lucide="heart" class="w-5 h-5"></i>
           <span id="headerSavedBadge" class="hidden absolute top-1 right-1 w-4 h-4 bg-karoo-primary text-white text-[10px] font-bold rounded-full items-center justify-center">0</span>
         </button>
 
-        <button onclick="switchTab('bag')" class="p-2 rounded-full hover:bg-karoo-panel text-karoo-ink relative transition" title="Handcrafted Bag">
+        <button id="headerBagBtn" onclick="switchTab('bag')" class="p-2 rounded-full hover:bg-karoo-panel text-karoo-ink relative transition" title="Handcrafted Bag">
           <i data-lucide="shopping-bag" class="w-5 h-5"></i>
           <span id="headerBagBadge" class="hidden absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 bg-karoo-primary text-white text-[10px] font-bold rounded-full items-center justify-center shadow-sm">0</span>
         </button>
@@ -119,9 +120,13 @@
             <span>All Handcrafted Pieces</span>
             <i data-lucide="chevron-right" class="w-4 h-4 text-karoo-muted"></i>
           </button>
-          <button onclick="openProductDetail(7); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
-            <span>The Aura Wavy Hat (2025)</span>
-            <i data-lucide="sparkles" class="w-4 h-4 text-karoo-primary"></i>
+          <button onclick="switchTab('custom'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>Order Your Own Creation</span>
+            <i data-lucide="wand-2" class="w-4 h-4 text-karoo-primary"></i>
+          </button>
+          <button onclick="switchTab('track'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>Track My Order</span>
+            <i data-lucide="package-search" class="w-4 h-4 text-karoo-muted"></i>
           </button>
           <button onclick="switchTab('saved'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
             <span>Saved Wishlist</span>
@@ -151,14 +156,22 @@
   </footer>
 
   <!-- STICKY BOTTOM MOBILE NAVIGATION -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-karoo-bg/95 backdrop-blur-md border-t border-karoo-border px-6 py-2 flex items-center justify-between text-[11px] font-medium text-karoo-muted">
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-karoo-bg/95 backdrop-blur-md border-t border-karoo-border px-4 py-2 flex items-center justify-between text-[10px] font-medium text-karoo-muted">
     <button onclick="switchTab('home')" id="mob-nav-home" class="flex flex-col items-center gap-1 py-1 text-karoo-muted transition">
       <i data-lucide="home" class="w-5 h-5"></i>
       <span>Home</span>
     </button>
     <button onclick="switchTab('collection')" id="mob-nav-collection" class="flex flex-col items-center gap-1 py-1 text-karoo-primary font-semibold transition">
       <i data-lucide="sparkles" class="w-5 h-5"></i>
-      <span>Collection</span>
+      <span>Shop</span>
+    </button>
+    <button onclick="switchTab('custom')" id="mob-nav-custom" class="flex flex-col items-center gap-1 py-1 text-karoo-muted transition">
+      <i data-lucide="wand-2" class="w-5 h-5"></i>
+      <span>Custom</span>
+    </button>
+    <button onclick="switchTab('track')" id="mob-nav-track" class="flex flex-col items-center gap-1 py-1 text-karoo-muted transition">
+      <i data-lucide="package-search" class="w-5 h-5"></i>
+      <span>Track</span>
     </button>
     <button onclick="switchTab('saved')" id="mob-nav-saved" class="flex flex-col items-center gap-1 py-1 text-karoo-muted relative transition">
       <i data-lucide="heart" class="w-5 h-5"></i>
@@ -213,7 +226,7 @@
       <div class="flex items-center justify-between border-b border-karoo-border pb-3">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-karoo-primary">HOOKED BY LINA</span>
-          <h3 id="authModalTitle" class="font-editorial text-2xl font-semibold text-karoo-ink">Sign In to Checkout</h3>
+          <h3 id="authModalTitle" class="font-editorial text-2xl font-semibold text-karoo-ink">Sign In</h3>
         </div>
         <button onclick="closeAuthModal()" class="p-1.5 rounded-full hover:bg-karoo-panel">
           <i data-lucide="x" class="w-5 h-5"></i>
