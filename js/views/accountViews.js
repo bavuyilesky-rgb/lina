@@ -1,4 +1,4 @@
-import { state } from '../state.js';
+import { state, escapeHTML } from '../state.js';
 
 export function renderSavedView() {
   const savedProducts = state.products.filter(p => state.wishlist.includes(String(p.id)));
@@ -15,22 +15,22 @@ export function renderSavedView() {
 
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         ${savedProducts.length === 0 ? `
-          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-karoo-border space-y-3">
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-karoo-border space-y-3 animate-scale-in">
             <p class="font-editorial text-2xl text-karoo-ink">No saved garments yet</p>
             <p class="text-xs text-karoo-muted">Tap the heart icon on any handcrafted piece to curate your personal archive.</p>
             <button onclick="switchTab('collection')" class="px-4 py-2 rounded-lg bg-karoo-primary text-white text-xs font-semibold">Browse Collection</button>
           </div>
-        ` : savedProducts.map(item => `
-          <div class="bg-white rounded-2xl border border-karoo-border overflow-hidden flex flex-col justify-between garment-card">
-            <div onclick="openProductDetail('${item.id}')" class="relative aspect-[4/5] bg-stone-100 cursor-pointer">
-              <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+        ` : savedProducts.map((item, idx) => `
+          <div style="animation-delay: ${idx * 45}ms" class="bg-white rounded-2xl border border-karoo-border overflow-hidden flex flex-col justify-between garment-card animate-fade-up">
+            <div onclick="openProductDetail('${item.id}')" class="relative aspect-[4/5] bg-stone-100 cursor-pointer overflow-hidden">
+              <img src="${item.image}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover" />
               <button onclick="event.stopPropagation(); toggleWishlist('${item.id}')" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white flex items-center justify-center text-rose-600 shadow">
                 <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
               </button>
             </div>
             <div class="p-4 space-y-2">
-              <p class="text-[10px] uppercase tracking-wider text-karoo-muted">${item.fiberSub || ''}</p>
-              <h3 onclick="openProductDetail('${item.id}')" class="font-editorial text-lg font-semibold text-karoo-ink cursor-pointer">${item.title}</h3>
+              <p class="text-[10px] uppercase tracking-wider text-karoo-muted">${escapeHTML(item.fiberSub || '')}</p>
+              <h3 onclick="openProductDetail('${item.id}')" class="font-editorial text-lg font-semibold text-karoo-ink cursor-pointer">${escapeHTML(item.title)}</h3>
               <div class="pt-2 border-t border-karoo-border flex items-center justify-between">
                 <span class="font-bold text-sm">R${item.price}</span>
                 <button onclick="addToBag('${item.id}')" class="px-3 py-1.5 rounded-lg bg-karoo-primary text-white text-xs font-semibold">Move to Bag +</button>
@@ -66,23 +66,23 @@ export function renderBagView() {
 
       <div class="space-y-4">
         ${state.bag.length === 0 ? `
-          <div class="bg-white rounded-2xl border border-karoo-border p-10 text-center space-y-3">
+          <div class="bg-white rounded-2xl border border-karoo-border p-10 text-center space-y-3 animate-scale-in">
             <p class="font-editorial text-2xl text-karoo-ink">Your Handcrafted Bag is empty</p>
             <p class="text-xs text-karoo-muted">Explore our Karoo Highlands series to reserve an artisan loom.</p>
             <button onclick="switchTab('collection')" class="px-5 py-2.5 rounded-xl bg-karoo-primary text-white text-xs font-semibold uppercase tracking-wider">Explore Collection</button>
           </div>
         ` : state.bag.map((item, idx) => `
-          <div class="bg-white rounded-2xl border border-karoo-border p-4 shadow-2xs space-y-3">
+          <div style="animation-delay: ${idx * 45}ms" class="order-card animate-fade-up bg-white rounded-2xl border border-karoo-border p-4 shadow-2xs space-y-3">
             <div class="flex gap-3.5 items-start">
-              <img onclick="openProductDetail('${item.productId}')" src="${item.image}" alt="${item.title}" class="w-20 h-24 rounded-xl object-cover shrink-0 cursor-pointer bg-stone-100" />
+              <img onclick="openProductDetail('${item.productId}')" src="${item.image}" alt="${escapeHTML(item.title)}" class="w-20 h-24 rounded-xl object-cover shrink-0 cursor-pointer bg-stone-100" />
               <div class="flex-grow min-w-0">
                 <div class="flex items-start justify-between gap-2">
-                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-karoo-panel text-karoo-primaryDark text-[10px] font-bold">${item.badge}</span>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-karoo-panel text-karoo-primaryDark text-[10px] font-bold">${escapeHTML(item.badge)}</span>
                   <button onclick="removeBagItem(${idx})" class="text-karoo-muted hover:text-karoo-ink p-0.5"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
-                <h3 onclick="openProductDetail('${item.productId}')" class="font-editorial text-lg font-semibold text-karoo-ink mt-1 cursor-pointer">${item.title}</h3>
+                <h3 onclick="openProductDetail('${item.productId}')" class="font-editorial text-lg font-semibold text-karoo-ink mt-1 cursor-pointer">${escapeHTML(item.title)}</h3>
                 <p class="font-bold text-xs text-karoo-ink">R${item.price} ZAR</p>
-                <p class="text-[11px] text-karoo-muted mt-1">${item.colorAndSize}</p>
+                <p class="text-[11px] text-karoo-muted mt-1">${escapeHTML(item.colorAndSize)}</p>
               </div>
             </div>
             <div class="pt-2.5 border-t border-karoo-border/70 flex items-center justify-between text-xs">
@@ -141,7 +141,7 @@ export function renderCustomOrderView() {
         <p class="text-xs text-karoo-muted mt-1">Describe your design and attach an optional reference picture so our Mthatha artisans can craft it for you.</p>
       </div>
 
-      <form onsubmit="handleCustomOrderSubmit(event)" class="bg-white rounded-2xl border border-karoo-border p-5 sm:p-6 space-y-4 text-xs shadow-2xs">
+      <form onsubmit="handleCustomOrderSubmit(event)" class="bg-white rounded-2xl border border-karoo-border p-5 sm:p-6 space-y-4 text-xs shadow-2xs animate-scale-in">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-karoo-ink mb-1">What would you like made?</label>
@@ -210,36 +210,45 @@ export function renderCustomOrderView() {
   `;
 }
 
-function renderOrderTimeline(order) {
-  const steps = ["Order Received", "Weaving", "Ready to Dispatch", "Dispatched"];
+// ==========================================
+// CUSTOMER ORDER TRACKING TIMELINE (5 STEPS)
+// ==========================================
+function renderOrderTimeline(order, idx = 0) {
+  const steps = ["Order Received", "Weaving", "Ready to Dispatch", "Dispatched", "Delivered"];
   const currentIdx = Math.max(0, steps.indexOf(order.status));
+  const isDelivered = order.status === 'Delivered';
 
   return `
-    <div class="bg-white rounded-2xl border border-karoo-border p-5 sm:p-6 shadow-2xs space-y-5">
+    <div style="animation-delay: ${idx * 60}ms" class="order-card animate-fade-up bg-white rounded-2xl border border-karoo-border p-5 sm:p-6 shadow-2xs space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-karoo-border pb-3">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-karoo-primary">ORDER CODE</span>
-          <h3 class="font-editorial text-2xl font-bold text-karoo-ink">${order.orderCode || order.id}</h3>
+          <h3 class="font-editorial text-2xl font-bold text-karoo-ink">${escapeHTML(order.orderCode || order.id)}</h3>
         </div>
-        <span class="px-3 py-1 rounded-full bg-karoo-panel text-karoo-primaryDark text-xs font-bold">${order.status}</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold ${isDelivered ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-karoo-panel text-karoo-primaryDark'}">
+          ${escapeHTML(order.status)}
+        </span>
       </div>
 
-      <div class="grid grid-cols-4 gap-2 pt-2">
-        ${steps.map((step, idx) => {
-          const done = idx <= currentIdx;
+      <!-- 5-Step Progress Bar with Delivered -->
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2 pt-2">
+        ${steps.map((step, stepIdx) => {
+          const done = stepIdx <= currentIdx;
+          const isCurrent = stepIdx === currentIdx && !isDelivered;
+          const barColor = isDelivered ? 'bg-emerald-600' : (done ? 'bg-karoo-primary' : 'bg-karoo-border');
           return `
             <div class="text-center space-y-1.5">
-              <div class="h-2 rounded-full ${done ? 'bg-karoo-primary' : 'bg-karoo-border'}"></div>
-              <p class="text-[10px] sm:text-xs font-semibold ${done ? 'text-karoo-ink' : 'text-karoo-muted'}">${step}</p>
+              <div class="h-2 rounded-full ${barColor} ${isCurrent ? 'animate-step-pulse' : ''}"></div>
+              <p class="text-[9px] sm:text-[11px] leading-tight font-semibold ${done ? 'text-karoo-ink' : 'text-karoo-muted'}">${step}</p>
             </div>
           `;
         }).join('')}
       </div>
 
       <div class="bg-karoo-bg rounded-xl p-3.5 text-xs space-y-1">
-        <p><span class="font-bold text-karoo-ink">Customer:</span> ${order.customerName}</p>
-        <p><span class="font-bold text-karoo-ink">Delivery:</span> ${order.address}, ${order.province}</p>
-        <p><span class="font-bold text-karoo-ink">Design / Tailoring Note:</span> ${order.customNote}</p>
+        <p><span class="font-bold text-karoo-ink">Customer:</span> ${escapeHTML(order.customerName)}</p>
+        <p><span class="font-bold text-karoo-ink">Delivery:</span> ${escapeHTML(order.address)}, ${escapeHTML(order.province)}</p>
+        <p><span class="font-bold text-karoo-ink">Design / Tailoring Note:</span> ${escapeHTML(order.customNote)}</p>
         ${order.referenceImage ? `
           <div class="pt-2">
             <p class="font-bold text-karoo-ink mb-1">Reference Picture:</p>
@@ -251,7 +260,7 @@ function renderOrderTimeline(order) {
       <div class="space-y-1.5 text-xs border-t border-karoo-border pt-3">
         ${(order.items || []).map(item => `
           <div class="flex justify-between">
-            <span class="text-karoo-ink font-medium">${item.qty}x ${item.title} (${item.colorAndSize})</span>
+            <span class="text-karoo-ink font-medium">${item.qty}x ${escapeHTML(item.title)} (${escapeHTML(item.colorAndSize)})</span>
             <span class="font-semibold">${item.price > 0 ? `R${item.price * item.qty}` : 'Quote Pending'}</span>
           </div>
         `).join('')}
@@ -274,15 +283,15 @@ export function renderTrackOrderView() {
       </div>
 
       <form onsubmit="handleTrackSearch(event)" class="flex gap-2">
-        <input id="trackCodeInput" type="text" value="${state.trackSearchCode}" required placeholder="Enter Order Code (e.g. HBL-XXXXXX)" class="flex-grow px-4 py-3 rounded-xl border border-karoo-border bg-white text-sm uppercase focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+        <input id="trackCodeInput" type="text" value="${escapeHTML(state.trackSearchCode)}" required placeholder="Enter Order Code (e.g. HBL-XXXXXX)" class="flex-grow px-4 py-3 rounded-xl border border-karoo-border bg-white text-sm uppercase focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
         <button type="submit" class="px-5 py-3 rounded-xl bg-karoo-primary hover:bg-karoo-primaryDark text-white text-xs font-semibold uppercase tracking-wider transition">
           Track
         </button>
       </form>
 
       ${state.trackNotFound ? `
-        <div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-4 text-xs font-medium">
-          No order found with code "${state.trackSearchCode}". Check the code and try again.
+        <div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-4 text-xs font-medium animate-scale-in">
+          No order found with code "${escapeHTML(state.trackSearchCode)}". Check the code and try again.
         </div>
       ` : ''}
 
@@ -291,7 +300,7 @@ export function renderTrackOrderView() {
       ${state.currentUser && state.myOrders.length > 0 ? `
         <div class="space-y-3 pt-4">
           <h2 class="font-editorial text-2xl font-semibold text-karoo-ink">Your Recent Orders</h2>
-          ${state.myOrders.map(o => renderOrderTimeline(o)).join('')}
+          ${state.myOrders.map((o, idx) => renderOrderTimeline(o, idx)).join('')}
         </div>
       ` : ''}
     </section>
@@ -305,8 +314,9 @@ export function renderOwnerView() {
   const orders = state.ownerOrders;
   const weavingCount = orders.filter(o => o.status === 'Weaving').length;
   const readyCount = orders.filter(o => o.status === 'Ready to Dispatch').length;
+  const deliveredCount = orders.filter(o => o.status === 'Delivered').length;
   const totalRev = orders.reduce((sum, o) => sum + (o.total || 0), 0);
-  const statuses = ["Order Received", "Weaving", "Ready to Dispatch", "Dispatched"];
+  const statuses = ["Order Received", "Weaving", "Ready to Dispatch", "Dispatched", "Delivered"];
 
   const sideLinks = [
     { key: 'orders', label: `Orders Queue (${orders.length})`, icon: 'clipboard-list' },
@@ -320,11 +330,11 @@ export function renderOwnerView() {
     : null;
 
   return `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 animate-fade-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col lg:flex-row gap-6 items-start">
 
         <!-- SIDE MENU BAR -->
-        <aside class="w-full lg:w-64 shrink-0 bg-white rounded-2xl border border-karoo-border p-4 shadow-2xs space-y-5 lg:sticky lg:top-20">
+        <aside class="w-full lg:w-64 shrink-0 bg-white rounded-2xl border border-karoo-border p-4 shadow-2xs space-y-5 lg:sticky lg:top-20 animate-slide-left">
           <div class="border-b border-karoo-border pb-3">
             <span class="text-[10px] font-bold uppercase tracking-widest text-karoo-primary">STUDIO ADMIN</span>
             <h2 class="font-editorial text-2xl font-semibold text-karoo-ink">Owner Panel</h2>
@@ -352,24 +362,28 @@ export function renderOwnerView() {
         </aside>
 
         <!-- MAIN OWNER WORKSPACE -->
-        <div class="flex-grow w-full space-y-6 min-w-0">
+        <div class="flex-grow w-full space-y-6 min-w-0 animate-fade-up">
 
           <!-- Summary Stats -->
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-            <div class="bg-white p-4 rounded-xl border border-karoo-border">
-              <p class="text-[11px] uppercase font-bold text-karoo-muted">Total Orders</p>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3.5">
+            <div class="stat-card bg-white p-4 rounded-xl border border-karoo-border">
+              <p class="text-[10px] uppercase font-bold text-karoo-muted">Total Orders</p>
               <p class="font-editorial text-3xl font-bold text-karoo-ink mt-1">${orders.length}</p>
             </div>
-            <div class="bg-white p-4 rounded-xl border border-karoo-border">
-              <p class="text-[11px] uppercase font-bold text-karoo-muted">In Weaving</p>
+            <div class="stat-card bg-white p-4 rounded-xl border border-karoo-border">
+              <p class="text-[10px] uppercase font-bold text-karoo-muted">In Weaving</p>
               <p class="font-editorial text-3xl font-bold text-karoo-primary mt-1">${weavingCount}</p>
             </div>
-            <div class="bg-white p-4 rounded-xl border border-karoo-border">
-              <p class="text-[11px] uppercase font-bold text-karoo-muted">Ready to Dispatch</p>
-              <p class="font-editorial text-3xl font-bold text-emerald-700 mt-1">${readyCount}</p>
+            <div class="stat-card bg-white p-4 rounded-xl border border-karoo-border">
+              <p class="text-[10px] uppercase font-bold text-karoo-muted">Ready</p>
+              <p class="font-editorial text-3xl font-bold text-amber-600 mt-1">${readyCount}</p>
             </div>
-            <div class="bg-white p-4 rounded-xl border border-karoo-border">
-              <p class="text-[11px] uppercase font-bold text-karoo-muted">Total Value (ZAR)</p>
+            <div class="stat-card bg-white p-4 rounded-xl border border-karoo-border">
+              <p class="text-[10px] uppercase font-bold text-karoo-muted">Delivered</p>
+              <p class="font-editorial text-3xl font-bold text-emerald-700 mt-1">${deliveredCount}</p>
+            </div>
+            <div class="stat-card bg-white p-4 rounded-xl border border-karoo-border col-span-2 md:col-span-1">
+              <p class="text-[10px] uppercase font-bold text-karoo-muted">Total Value</p>
               <p class="font-editorial text-3xl font-bold text-karoo-ink mt-1">R${totalRev}</p>
             </div>
           </div>
@@ -378,35 +392,35 @@ export function renderOwnerView() {
           ${state.ownerSubTab === 'orders' ? `
             <div class="space-y-4">
               ${orders.length === 0 ? `
-                <div class="bg-white rounded-2xl border border-karoo-border p-10 text-center text-xs text-karoo-muted">
+                <div class="bg-white rounded-2xl border border-karoo-border p-10 text-center text-xs text-karoo-muted animate-scale-in">
                   No orders in the queue yet.
                 </div>
-              ` : orders.map(order => `
-                <div class="bg-white rounded-2xl border border-karoo-border p-5 shadow-2xs space-y-3">
+              ` : orders.map((order, idx) => `
+                <div style="animation-delay: ${idx * 45}ms" class="order-card animate-fade-up bg-white rounded-2xl border border-karoo-border p-5 shadow-2xs space-y-3">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-karoo-border pb-3">
                     <div>
                       <div class="flex items-center gap-2">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-karoo-primary">${order.orderCode || order.id}</span>
-                        <span class="px-2 py-0.5 rounded bg-karoo-bg text-[10px] font-semibold text-karoo-muted">${order.source || 'Online'}</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-karoo-primary">${escapeHTML(order.orderCode || order.id)}</span>
+                        <span class="px-2 py-0.5 rounded bg-karoo-bg text-[10px] font-semibold text-karoo-muted">${escapeHTML(order.source || 'Online')}</span>
                       </div>
-                      <h3 class="font-editorial text-xl font-semibold text-karoo-ink">${order.customerName}</h3>
-                      <p class="text-xs text-karoo-muted">${order.phone} • ${order.address}, ${order.province}</p>
+                      <h3 class="font-editorial text-xl font-semibold text-karoo-ink">${escapeHTML(order.customerName)}</h3>
+                      <p class="text-xs text-karoo-muted">${escapeHTML(order.phone)} • ${escapeHTML(order.address)}, ${escapeHTML(order.province)}</p>
                     </div>
                     <div class="flex items-center gap-3">
                       <span class="font-bold text-base text-karoo-ink">${order.total > 0 ? `R${order.total}` : 'Quote'}</span>
-                      <select onchange="updateOrderStatus('${order.id}', this.value)" class="px-3 py-2 rounded-lg border border-karoo-primary bg-karoo-panel/60 text-xs font-semibold text-karoo-ink cursor-pointer">
+                      <select onchange="updateOrderStatus('${order.id}', this.value)" class="px-3 py-2 rounded-lg border text-xs font-semibold cursor-pointer ${order.status === 'Delivered' ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-karoo-primary bg-karoo-panel/60 text-karoo-ink'}">
                         ${statuses.map(s => `<option value="${s}" ${order.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                       </select>
                     </div>
                   </div>
                   <div class="flex flex-col sm:flex-row gap-3 items-start">
                     ${order.referenceImage ? `<img src="${order.referenceImage}" alt="Reference design" class="w-20 h-20 object-cover rounded-lg border border-karoo-border shrink-0" />` : ''}
-                    <p class="text-xs text-karoo-muted"><span class="font-bold text-karoo-ink">Design / Tailoring Note:</span> ${order.customNote}</p>
+                    <p class="text-xs text-karoo-muted"><span class="font-bold text-karoo-ink">Design / Tailoring Note:</span> ${escapeHTML(order.customNote)}</p>
                   </div>
                   <div class="space-y-1 pt-1">
                     ${(order.items || []).map(item => `
                       <div class="flex justify-between text-xs">
-                        <span>${item.qty}x ${item.title} (${item.colorAndSize})</span>
+                        <span>${item.qty}x ${escapeHTML(item.title)} (${escapeHTML(item.colorAndSize)})</span>
                         <span class="font-semibold">${item.price > 0 ? `R${item.price * item.qty}` : 'Quote'}</span>
                       </div>
                     `).join('')}
@@ -418,7 +432,7 @@ export function renderOwnerView() {
 
           <!-- TAB 2: WALK-IN ORDER -->
           ${state.ownerSubTab === 'walkin' ? `
-            <form onsubmit="handleWalkInSubmit(event)" class="bg-white rounded-2xl border border-karoo-border p-6 max-w-2xl space-y-4 text-xs">
+            <form onsubmit="handleWalkInSubmit(event)" class="bg-white rounded-2xl border border-karoo-border p-6 max-w-2xl space-y-4 text-xs animate-scale-in">
               <h2 class="font-editorial text-2xl font-semibold text-karoo-ink">Record Walk-in Studio Order</h2>
 
               <div>
@@ -444,7 +458,7 @@ export function renderOwnerView() {
                 <div class="sm:col-span-2">
                   <label class="block font-semibold mb-1">Select Garment</label>
                   <select id="walkinProduct" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border bg-white">
-                    ${state.products.map(p => `<option value="${p.id}">${p.title} (R${p.price})</option>`).join('')}
+                    ${state.products.map(p => `<option value="${p.id}">${escapeHTML(p.title)} (R${p.price})</option>`).join('')}
                   </select>
                 </div>
                 <div>
@@ -490,7 +504,7 @@ export function renderOwnerView() {
                 <div>
                   <label class="block font-semibold mb-1">Initial Status</label>
                   <select id="walkinStatus" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border bg-white">
-                    <option>Order Received</option><option>Weaving</option><option>Ready to Dispatch</option><option>Dispatched</option>
+                    ${statuses.map(s => `<option value="${s}">${s}</option>`).join('')}
                   </select>
                 </div>
               </div>
@@ -509,14 +523,14 @@ export function renderOwnerView() {
           <!-- TAB 3: MANAGE ITEMS -->
           ${state.ownerSubTab === 'catalog' ? `
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-              <form onsubmit="handleCatalogSubmit(event)" class="xl:col-span-5 bg-white rounded-2xl border border-karoo-border p-5 space-y-3.5 text-xs h-fit">
+              <form onsubmit="handleCatalogSubmit(event)" class="xl:col-span-5 bg-white rounded-2xl border border-karoo-border p-5 space-y-3.5 text-xs h-fit animate-scale-in">
                 <div class="flex items-center justify-between">
                   <h2 class="font-editorial text-2xl font-semibold">${editingItem ? 'Edit Garment' : 'Add New Garment'}</h2>
                   ${editingItem ? `<button type="button" onclick="cancelEditProduct()" class="text-rose-600 font-semibold hover:underline">Cancel Edit</button>` : ''}
                 </div>
                 <div>
                   <label class="block font-semibold mb-1">Item Name</label>
-                  <input id="prodTitle" type="text" required value="${editingItem ? editingItem.title : ''}" placeholder="e.g. Karoo Mohair Cardigan" class="w-full px-3 py-2 rounded-lg border border-karoo-border" />
+                  <input id="prodTitle" type="text" required value="${editingItem ? escapeHTML(editingItem.title) : ''}" placeholder="e.g. Karoo Mohair Cardigan" class="w-full px-3 py-2 rounded-lg border border-karoo-border" />
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
@@ -544,13 +558,13 @@ export function renderOwnerView() {
                 </div>
                 <div>
                   <label class="block font-semibold mb-1">Fiber / Material Subtitle</label>
-                  <input id="prodFiber" type="text" value="${editingItem ? (editingItem.fiberSub || '') : ''}" placeholder="e.g. PURE WOOL · HAND-CROCHET" class="w-full px-3 py-2 rounded-lg border border-karoo-border" />
+                  <input id="prodFiber" type="text" value="${editingItem ? escapeHTML(editingItem.fiberSub || '') : ''}" placeholder="e.g. PURE WOOL · HAND-CROCHET" class="w-full px-3 py-2 rounded-lg border border-karoo-border" />
                 </div>
                 <div class="p-3 rounded-xl bg-karoo-bg border border-karoo-border space-y-2">
                   <label class="block font-semibold text-karoo-ink">Upload Picture (PNG or JPEG)</label>
                   <input id="prodImageFile" type="file" accept="image/png, image/jpeg" class="w-full text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:bg-karoo-primary file:text-white file:font-semibold" />
                   <p class="text-[10px] text-karoo-muted uppercase font-bold text-center">— OR PASTE IMAGE URL —</p>
-                  <input id="prodImage" type="url" value="${editingItem && !editingItem.image.startsWith('data:') ? editingItem.image : ''}" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-lg border border-karoo-border bg-white" />
+                  <input id="prodImage" type="url" value="${editingItem && !editingItem.image.startsWith('data:') ? escapeHTML(editingItem.image) : ''}" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-lg border border-karoo-border bg-white" />
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-karoo-primary hover:bg-karoo-primaryDark text-white font-semibold uppercase tracking-wider">
                   ${editingItem ? 'Update Item' : 'Add Item to Store'}
@@ -558,13 +572,13 @@ export function renderOwnerView() {
               </form>
 
               <div class="xl:col-span-7 space-y-3">
-                ${state.products.map(p => `
-                  <div class="bg-white rounded-xl border border-karoo-border p-3.5 flex items-center justify-between gap-3">
+                ${state.products.map((p, idx) => `
+                  <div style="animation-delay: ${idx * 35}ms" class="order-card animate-fade-up bg-white rounded-xl border border-karoo-border p-3.5 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                      <img src="${p.image}" alt="${p.title}" class="w-14 h-16 rounded-lg object-cover bg-stone-100 shrink-0" />
+                      <img src="${p.image}" alt="${escapeHTML(p.title)}" class="w-14 h-16 rounded-lg object-cover bg-stone-100 shrink-0" />
                       <div class="min-w-0">
-                        <h4 class="font-editorial text-lg font-semibold text-karoo-ink truncate">${p.title}</h4>
-                        <p class="text-xs text-karoo-muted">R${p.price} • ${p.category} • ${p.badge}</p>
+                        <h4 class="font-editorial text-lg font-semibold text-karoo-ink truncate">${escapeHTML(p.title)}</h4>
+                        <p class="text-xs text-karoo-muted">R${p.price} • ${escapeHTML(p.category)} • ${escapeHTML(p.badge)}</p>
                       </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
@@ -579,7 +593,7 @@ export function renderOwnerView() {
 
           <!-- TAB 4: SPECIALS & SALES -->
           ${state.ownerSubTab === 'sales' ? `
-            <form onsubmit="handleSaleSubmit(event)" class="bg-white rounded-2xl border border-karoo-border p-6 max-w-xl space-y-4 text-xs">
+            <form onsubmit="handleSaleSubmit(event)" class="bg-white rounded-2xl border border-karoo-border p-6 max-w-xl space-y-4 text-xs animate-scale-in">
               <h2 class="font-editorial text-2xl font-semibold text-karoo-ink">Storewide Special / Sale</h2>
               <p class="text-karoo-muted">Activate a sale banner on the storefront and automatically discount all item prices.</p>
               <label class="flex items-center gap-2.5 font-semibold text-sm cursor-pointer">
@@ -588,7 +602,7 @@ export function renderOwnerView() {
               </label>
               <div>
                 <label class="block font-semibold mb-1">Sale Title / Banner Text</label>
-                <input id="saleTitle" type="text" required value="${state.activeSale.title || 'Karoo Winter Special'}" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border" />
+                <input id="saleTitle" type="text" required value="${escapeHTML(state.activeSale.title || 'Karoo Winter Special')}" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border" />
               </div>
               <div>
                 <label class="block font-semibold mb-1">Discount Percentage (%)</label>
