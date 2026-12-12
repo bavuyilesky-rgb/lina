@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOOKED BY LINA | Slow Handcraft & Raw Slub Fibers</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN & Theme Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            karoo: {
+              bg: '#F2F6FA',
+              panel: '#E6EFF8',
+              card: '#FFFFFF',
+              border: '#D5E2F0',
+              primary: '#5C8BB8',
+              primaryDark: '#3E6B96',
+              ink: '#1C2530',
+              muted: '#5A6B7C',
+              oat: '#EFECE6',
+              terracotta: '#B85D3B',
+              charcoal: '#4A4E54',
+              cobalt: '#5B87B5'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-0">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-karoo-bg/95 backdrop-blur-md border-b border-karoo-border transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="backBtn" onclick="navigateBack()" class="hidden p-2 -ml-2 rounded-full hover:bg-karoo-panel text-karoo-ink transition" title="Back">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </button>
+        <button id="mobMenuBtn" onclick="toggleMobileDrawer()" class="p-2 -ml-2 rounded-full hover:bg-karoo-panel text-karoo-ink md:hidden transition" title="Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <nav id="deskNavLinks" class="hidden md:flex items-center gap-6 text-sm font-medium text-karoo-muted">
+          <button onclick="switchTab('home')" id="desk-nav-home" class="text-karoo-muted hover:text-karoo-ink transition">Home</button>
+          <button onclick="switchTab('collection')" id="desk-nav-collection" class="text-karoo-primary font-semibold transition border-b-2 border-karoo-primary pb-0.5">Collection</button>
+          <button onclick="switchTab('custom')" id="desk-nav-custom" class="text-karoo-muted hover:text-karoo-ink transition">Custom Order</button>
+          <button onclick="switchTab('track')" id="desk-nav-track" class="text-karoo-muted hover:text-karoo-ink transition">Track Order</button>
+          <button onclick="switchTab('saved')" id="desk-nav-saved" class="text-karoo-muted hover:text-karoo-ink transition">Saved</button>
+        </nav>
+      </div>
+
+      <button onclick="switchTab('home')" id="headerBrandTitle" class="font-editorial text-lg sm:text-2xl tracking-wider font-semibold text-karoo-ink uppercase transition truncate">
+        HOOKED BY LINA
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-3">
+        <button id="ownerNavBtn" onclick="switchTab('owner')" class="hidden px-2.5 py-1.5 rounded-lg bg-karoo-ink text-white text-[11px] sm:text-xs font-semibold hover:bg-karoo-primaryDark transition">
+          Owner Studio
+        </button>
+
+        <button id="authHeaderBtn" onclick="handleHeaderAuthClick()" class="px-2.5 py-1.5 rounded-lg border border-karoo-border bg-white text-[11px] sm:text-xs font-semibold text-karoo-ink hover:bg-karoo-panel transition">
+          Sign In
+        </button>
+
+        <button id="headerSearchBtn" onclick="focusSearch()" class="p-2 rounded-full hover:bg-karoo-panel text-karoo-ink transition" title="Search fibers">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+
+        <button id="headerSavedBtn" onclick="switchTab('saved')" class="hidden sm:flex p-2 rounded-full hover:bg-karoo-panel text-karoo-ink relative transition" title="Saved Garments">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="headerSavedBadge" class="hidden absolute top-1 right-1 w-4 h-4 bg-karoo-primary text-white text-[10px] font-bold rounded-full items-center justify-center">0</span>
+        </button>
+
+        <button id="headerBagBtn" onclick="switchTab('bag')" class="p-2 rounded-full hover:bg-karoo-panel text-karoo-ink relative transition" title="Handcrafted Bag">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span id="headerBagBadge" class="hidden absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 bg-karoo-primary text-white text-[10px] font-bold rounded-full items-center justify-center shadow-sm">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OVER DRAWER -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileDrawer()" class="fixed inset-0 bg-black/40 backdrop-blur-xs"></div>
+    <div class="fixed top-0 left-0 bottom-0 w-72 bg-karoo-bg p-6 shadow-2xl flex flex-col justify-between z-10 animate-scale-in">
+      <div>
+        <div class="flex items-center justify-between border-b border-karoo-border pb-4 mb-6">
+          <span class="font-editorial text-xl font-bold tracking-wider">HOOKED BY LINA</span>
+          <button onclick="toggleMobileDrawer()" class="p-1.5 rounded-full hover:bg-karoo-panel">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <p class="text-[11px] uppercase tracking-widest text-karoo-primary font-semibold mb-3">Eastern Cape Guilds</p>
+        <nav class="space-y-3 text-base font-medium">
+          <button onclick="switchTab('home'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>Capsule IV Home</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-karoo-muted"></i>
+          </button>
+          <button onclick="switchTab('collection'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>All Handcrafted Pieces</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-karoo-muted"></i>
+          </button>
+          <button onclick="switchTab('custom'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>Order Your Own Creation</span>
+            <i data-lucide="wand-2" class="w-4 h-4 text-karoo-primary"></i>
+          </button>
+          <button onclick="switchTab('track'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>Track My Order</span>
+            <i data-lucide="package-search" class="w-4 h-4 text-karoo-muted"></i>
+          </button>
+          <button onclick="switchTab('saved'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>Saved Wishlist</span>
+            <i data-lucide="heart" class="w-4 h-4 text-karoo-muted"></i>
+          </button>
+          <button onclick="switchTab('bag'); toggleMobileDrawer()" class="w-full text-left py-2 px-3 rounded-lg hover:bg-karoo-panel flex items-center justify-between">
+            <span>Lina's Loom &amp; Loop Bag</span>
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-karoo-muted"></i>
+          </button>
+        </nav>
+      </div>
+      <div class="border-t border-karoo-border pt-4 text-xs text-karoo-muted space-y-1">
+        <p class="font-semibold text-karoo-ink">Artisan Guilds: Mthatha &amp; Nieu-Bethesda</p>
+        <p>100% Traceable Karoo Mohair &amp; Plant Dyes</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DYNAMIC PAGE MOUNT POINT -->
+  <main id="app" class="flex-grow"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-karoo-panel/65 border-t border-karoo-border mt-12 py-10 px-4 text-center space-y-2">
+    <p class="font-editorial text-xl tracking-wider font-semibold text-karoo-ink uppercase">HOOKED BY LINA</p>
+    <p class="text-xs font-medium text-karoo-ink underline underline-offset-4">Artisan Guilds: Mthatha</p>
+    <p class="text-xs text-karoo-muted pt-1">© 2026 Hooked By Lina. Handcrafted slowly in the Eastern Cape, South Africa.</p>
+  </footer>
+
+  <!-- STICKY BOTTOM MOBILE NAVIGATION -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-karoo-bg/95 backdrop-blur-md border-t border-karoo-border px-4 py-2 flex items-center justify-between text-[10px] font-medium text-karoo-muted">
+    <button onclick="switchTab('home')" id="mob-nav-home" class="flex flex-col items-center gap-1 py-1 text-karoo-muted transition">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span>Home</span>
+    </button>
+    <button onclick="switchTab('collection')" id="mob-nav-collection" class="flex flex-col items-center gap-1 py-1 text-karoo-primary font-semibold transition">
+      <i data-lucide="sparkles" class="w-5 h-5"></i>
+      <span>Shop</span>
+    </button>
+    <button onclick="switchTab('custom')" id="mob-nav-custom" class="flex flex-col items-center gap-1 py-1 text-karoo-muted transition">
+      <i data-lucide="wand-2" class="w-5 h-5"></i>
+      <span>Custom</span>
+    </button>
+    <button onclick="switchTab('track')" id="mob-nav-track" class="flex flex-col items-center gap-1 py-1 text-karoo-muted transition">
+      <i data-lucide="package-search" class="w-5 h-5"></i>
+      <span>Track</span>
+    </button>
+    <button onclick="switchTab('saved')" id="mob-nav-saved" class="flex flex-col items-center gap-1 py-1 text-karoo-muted relative transition">
+      <i data-lucide="heart" class="w-5 h-5"></i>
+      <span>Saved</span>
+    </button>
+    <button onclick="switchTab('bag')" id="mob-nav-bag" class="flex flex-col items-center gap-1 py-1 text-karoo-muted relative transition">
+      <div class="relative">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span id="mobBagDot" class="hidden absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-karoo-primary"></span>
+      </div>
+      <span>Bag</span>
+    </button>
+  </nav>
+
+  <!-- SIZING GUIDE MODAL -->
+  <div id="sizeGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-scale-in">
+      <div class="flex items-center justify-between border-b border-karoo-border pb-3">
+        <h3 class="font-editorial text-2xl font-semibold">Karoo Atelier Sizing Guide</h3>
+        <button onclick="toggleSizeGuideModal()" class="p-1 rounded-full hover:bg-karoo-panel">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-karoo-muted leading-relaxed">
+        Natural wet-spun linen and Karoo kid mohair relax gently to your silhouette after 2-3 wears.
+      </p>
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="border-b border-karoo-border text-karoo-muted uppercase">
+            <th class="py-2">Size</th>
+            <th class="py-2">Head / Crown (cm)</th>
+            <th class="py-2">Chest / Bust (cm)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-karoo-border">
+          <tr><td class="py-2 font-bold">XS</td><td class="py-2">53-54 cm</td><td class="py-2">78-83 cm</td></tr>
+          <tr><td class="py-2 font-bold">S</td><td class="py-2">55-56 cm</td><td class="py-2">84-89 cm</td></tr>
+          <tr><td class="py-2 font-bold">M</td><td class="py-2">57-58 cm</td><td class="py-2">90-96 cm</td></tr>
+          <tr><td class="py-2 font-bold">L</td><td class="py-2">59-60 cm</td><td class="py-2">97-103 cm</td></tr>
+          <tr><td class="py-2 font-bold">XL</td><td class="py-2">61-63 cm</td><td class="py-2">104-112 cm</td></tr>
+        </tbody>
+      </table>
+      <button onclick="toggleSizeGuideModal()" class="w-full py-2.5 rounded-xl bg-karoo-primary text-white text-xs font-semibold uppercase tracking-wider">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- FIREBASE AUTHENTICATION MODAL -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-scale-in">
+      <div class="flex items-center justify-between border-b border-karoo-border pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-karoo-primary">HOOKED BY LINA</span>
+          <h3 id="authModalTitle" class="font-editorial text-2xl font-semibold text-karoo-ink">Sign In</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-full hover:bg-karoo-panel">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="authTabs" class="grid grid-cols-2 gap-2 p-1 bg-karoo-bg rounded-xl border border-karoo-border">
+        <button type="button" id="tabSignIn" onclick="switchAuthMode('signin')" class="py-2 rounded-lg text-xs font-semibold bg-white text-karoo-ink shadow-2xs transition">Sign In</button>
+        <button type="button" id="tabSignUp" onclick="switchAuthMode('signup')" class="py-2 rounded-lg text-xs font-semibold text-karoo-muted hover:text-karoo-ink transition">Create Account</button>
+      </div>
+
+      <div id="authFeedback" class="hidden p-3 rounded-lg text-xs font-medium"></div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4 text-xs">
+        <div id="authNameField" class="hidden">
+          <label class="block font-semibold text-karoo-ink mb-1">Full Name</label>
+          <input id="authName" type="text" placeholder="Nandi Mbeki" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-karoo-ink mb-1">Email Address</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+        </div>
+
+        <div id="authPasswordField">
+          <div class="flex items-center justify-between mb-1">
+            <label class="font-semibold text-karoo-ink">Password</label>
+            <button type="button" id="forgotPasswordLink" onclick="switchAuthMode('forgot')" class="text-[11px] font-semibold text-karoo-primaryDark hover:underline">Forgot password?</button>
+          </div>
+          <input id="authPassword" type="password" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+        </div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-xl bg-karoo-primary hover:bg-karoo-primaryDark text-white font-semibold uppercase tracking-wider transition shadow-md">
+          Sign In &amp; Continue
+        </button>
+
+        <button type="button" id="backToSignInBtn" onclick="switchAuthMode('signin')" class="hidden w-full py-2 text-xs font-semibold text-karoo-muted hover:text-karoo-ink transition">
+          Back to Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHECKOUT COMPLETION MODAL -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl animate-scale-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-karoo-border pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-karoo-primary">LINA'S LOOM &amp; LOOP</span>
+          <h3 class="font-editorial text-2xl font-semibold text-karoo-ink">Artisan Reservation &amp; Dispatch</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="p-1.5 rounded-full hover:bg-karoo-panel">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="submitOrder(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-karoo-ink mb-1">Full Name</label>
+            <input id="checkoutName" type="text" required placeholder="Nandi Mbeki" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+          </div>
+          <div>
+            <label class="block font-semibold text-karoo-ink mb-1">Mobile (RAM / Courier SMS)</label>
+            <input id="checkoutPhone" type="tel" required placeholder="+27 72 000 0000" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-karoo-ink mb-1">South African Delivery Address</label>
+          <input id="checkoutAddress" type="text" required placeholder="Street Address, Suburb, City (e.g. Mthatha / Cape Town)" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-karoo-ink mb-1">Province</label>
+            <select id="checkoutProvince" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border bg-white">
+              <option>Eastern Cape</option>
+              <option>Western Cape</option>
+              <option>Gauteng</option>
+              <option>KwaZulu-Natal</option>
+              <option>Free State</option>
+              <option>Northern Cape</option>
+              <option>Mpumalanga</option>
+              <option>Limpopo</option>
+              <option>North West</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-karoo-ink mb-1">Custom Tailoring Note</label>
+            <input id="checkoutNote" type="text" placeholder="e.g. Crown depth +1cm" class="w-full px-3 py-2.5 rounded-lg border border-karoo-border focus:outline-none focus:ring-2 focus:ring-karoo-primary" />
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-karoo-panel/70 border border-karoo-border flex items-center justify-between">
+          <div>
+            <p class="font-bold text-karoo-ink">Selected Gateway: <span id="modalGatewayName" class="text-karoo-primaryDark">Ozow Instant EFT</span></p>
+            <p class="text-[11px] text-karoo-muted">Complimentary Carbon-Neutral SA Courier included</p>
+          </div>
+          <span id="modalTotalAmount" class="font-editorial text-xl font-bold text-karoo-ink">R0</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-karoo-primary hover:bg-karoo-primaryDark text-white font-semibold uppercase tracking-wider transition shadow-md">
+          Authorize &amp; Reserve Artisan Loom
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden bg-karoo-ink text-white px-4 py-3 rounded-xl shadow-xl border border-white/10 items-center gap-3 text-xs font-medium animate-scale-in">
+    <i data-lucide="sparkles" class="w-4 h-4 text-karoo-primary"></i>
+    <span id="toastMessage">Added to your Handcrafted Bag</span>
+  </div>
+
+  <!-- Firebase App, Auth & Firestore SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- App Entry Point -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
