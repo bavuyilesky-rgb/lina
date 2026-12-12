@@ -3,6 +3,43 @@ import { state, showToast } from './state.js';
 
 let ownerRedirectCallback = null;
 
+function getDisplayName(user) {
+  if (!user) return '';
+  if (user.displayName && user.displayName.trim()) {
+    return user.displayName.trim();
+  }
+  const emailPrefix = (user.email || '').split('@')[0];
+  return emailPrefix.charAt(0).toUpperCase() + emailPrefix.slice(1);
+}
+
+function updateUserGreeting(user, overrideName = '') {
+  const deskEl = document.getElementById('userGreeting');
+  const mobBar = document.getElementById('mobileUserGreetingBar');
+  const mobText = document.getElementById('mobileUserGreetingText');
+
+  if (user) {
+    const name = overrideName || getDisplayName(user);
+    const text = `Welcome, ${name}`;
+    if (deskEl) {
+      deskEl.textContent = text;
+      deskEl.classList.remove('hidden');
+      deskEl.classList.add('sm:inline-flex');
+    }
+    if (mobBar && mobText) {
+      mobText.textContent = text;
+      mobBar.classList.remove('hidden');
+    }
+  } else {
+    if (deskEl) {
+      deskEl.classList.add('hidden');
+      deskEl.classList.remove('sm:inline-flex');
+    }
+    if (mobBar) {
+      mobBar.classList.add('hidden');
+    }
+  }
+}
+
 export function initAuthListener({ onSignedOutOwner, onOwnerSignIn, onUserChanged }) {
   ownerRedirectCallback = onOwnerSignIn;
 
@@ -16,6 +53,8 @@ export function initAuthListener({ onSignedOutOwner, onOwnerSignIn, onUserChange
     state.trackSearchCode = '';
     state.trackNotFound = false;
     state.myOrders = [];
+
+    updateUserGreeting(user);
 
     if (user) {
       const isOwner = user.email.toLowerCase() === OWNER_EMAIL.toLowerCase();
@@ -143,13 +182,16 @@ export async function handleAuthSubmit(e) {
     let userEmail = email;
     if (state.authMode === 'signup') {
       const cred = await auth.createUserWithEmailAndPassword(email, password);
-      if (fullName) await cred.user.updateProfile({ displayName: fullName });
+      if (fullName) {
+        await cred.user.updateProfile({ displayName: fullName });
+        updateUserGreeting(cred.user, fullName);
+      }
       userEmail = cred.user.email;
-      showToast('Account created. Welcome!');
+      showToast(`Welcome, ${fullName || getDisplayName(cred.user)}!`);
     } else {
       const cred = await auth.signInWithEmailAndPassword(email, password);
       userEmail = cred.user.email;
-      showToast('Signed in successfully.');
+      showToast(`Welcome back, ${getDisplayName(cred.user)}!`);
     }
 
     const isOwner = userEmail.toLowerCase() === OWNER_EMAIL.toLowerCase();
