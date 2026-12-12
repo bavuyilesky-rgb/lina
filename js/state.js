@@ -17,7 +17,6 @@ export const state = {
   authMode: 'signin',
   pendingCheckoutAfterAuth: false,
 
-  // Live Firestore Catalog & Sale State (Starts empty while loading)
   isLoadingProducts: true,
   products: [],
   activeSale: {
@@ -26,17 +25,25 @@ export const state = {
     discountPercent: 0
   },
 
-  // Customer Order Tracking State
   trackSearchCode: '',
   trackedOrder: null,
   trackNotFound: false,
   myOrders: [],
 
-  // Owner Dashboard State
   ownerSubTab: 'orders',
   ownerOrders: [],
   editingProductId: null
 };
+
+export function escapeHTML(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 
 export function getEffectivePrice(basePrice) {
   if (state.activeSale.active && state.activeSale.discountPercent > 0) {
