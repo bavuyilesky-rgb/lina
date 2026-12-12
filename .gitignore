@@ -1,0 +1,9 @@
+# Keep local Firebase keys and secrets out of Git
+js/config.js
+.env
+.env.local
+
+# System & editor files
+.DS_Store
+Thumbs.db
+.vscode/
